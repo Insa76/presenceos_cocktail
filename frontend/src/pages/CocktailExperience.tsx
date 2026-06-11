@@ -1,8 +1,9 @@
 import { useState } from "react";
-import axios from "axios";
 import PolicastroLayout from "../components/layouts/PolicastroLayout";
 import heroImage from "../assets/policastro/hero.jpeg";
-import {getCocktailImage,} from "../assets/policastro/cocktails";
+import {
+  getCocktailImage,
+} from "../assets/policastro/cocktails";
 
 type Recommendation = {
   name: string;
@@ -10,13 +11,36 @@ type Recommendation = {
   score: number;
 };
 
+const mockRecommendations: Recommendation[] = [
+  {
+    name: "Argentonic",
+    description:
+      "Gin, Hesperidina, almíbar de mate cocido, tónica, pomelo y romero.",
+    score: 95,
+  },
+
+  {
+    name: "Feca y Bochas",
+    description:
+      "Pineral, Caña Legui, cordial de naranja y nueces tostadas, café.",
+    score: 92,
+  },
+
+  {
+    name: "Negroni",
+    description:
+      "Gin, Vermouth Rosso y Campari.",
+    score: 88,
+  },
+];
+
 export default function CocktailExperience() {
   const [step, setStep] = useState(1);
 
   const [primaryTag, setPrimaryTag] =
     useState("");
 
-  const [secondaryTag, setSecondaryTag] =
+  const [, setSecondaryTag] =
     useState("");
 
   const [loading, setLoading] =
@@ -28,53 +52,25 @@ export default function CocktailExperience() {
   async function handleRecommend(
     selectedSecondaryTag: string
   ) {
-    try {
-      setLoading(true);
+    setLoading(true);
 
-      const response =
-        await axios.post(
-          "http://localhost:3000/cocktail/recommend",
-          {
-            sessionId: "demo-session",
-            primaryTag,
-            secondaryTag:
-              selectedSecondaryTag,
-          }
-        );
-
+    setTimeout(() => {
       setRecommendations(
-        response.data
+        mockRecommendations
       );
 
-      setStep(3);
-
-    } catch (error) {
-      console.error(error);
-    } finally {
       setLoading(false);
-    }
+
+      setStep(3);
+    }, 1200);
   }
 
   async function selectCocktail(
     cocktailName: string
   ) {
-    try {
-      await axios.post(
-        "http://localhost:3000/cocktail/select",
-        {
-          sessionId:
-            "demo-session",
-          cocktailName,
-        }
-      );
-
-      alert(
-        `${cocktailName} seleccionado`
-      );
-
-    } catch (error) {
-      console.error(error);
-    }
+    alert(
+      `${cocktailName} agregado al pedido`
+    );
   }
 
   return (
@@ -337,16 +333,16 @@ export default function CocktailExperience() {
                     >
 
                       <img
-  src={getCocktailImage(
-    cocktail.name
-  )}
-  alt={cocktail.name}
-  className="
-    w-full
-    h-56
-    object-cover
-  "
-/>
+                        src={getCocktailImage(
+                          cocktail.name
+                        )}
+                        alt={cocktail.name}
+                        className="
+                          w-full
+                          h-56
+                          object-cover
+                        "
+                      />
 
                       <div className="p-6">
 
@@ -378,8 +374,7 @@ export default function CocktailExperience() {
                             mb-5
                           "
                         >
-                          Match Score:
-                          {" "}
+                          Match Score:{" "}
                           {cocktail.score}
                         </div>
 
@@ -400,7 +395,7 @@ export default function CocktailExperience() {
                             transition
                           "
                         >
-                          Quiero probar este cocktail
+                          Agregar al pedido
                         </button>
 
                       </div>

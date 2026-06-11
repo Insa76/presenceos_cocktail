@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 
 import {
   ChartColumn,
@@ -21,6 +20,50 @@ type CocktailAnalytics = {
   conversion: number;
 };
 
+const mockAnalytics: CocktailAnalytics[] = [
+  {
+    name: "Argentonic",
+    recommended: 148,
+    selected: 92,
+    conversion: 62,
+  },
+
+  {
+    name: "Feca y Bochas",
+    recommended: 121,
+    selected: 77,
+    conversion: 64,
+  },
+
+  {
+    name: "Negroni",
+    recommended: 109,
+    selected: 58,
+    conversion: 53,
+  },
+
+  {
+    name: "Espresso Martini",
+    recommended: 96,
+    selected: 49,
+    conversion: 51,
+  },
+
+  {
+    name: "Mojito",
+    recommended: 88,
+    selected: 41,
+    conversion: 47,
+  },
+
+  {
+    name: "Old Fashioned",
+    recommended: 74,
+    selected: 28,
+    conversion: 38,
+  },
+];
+
 export default function CocktailAnalytics() {
   const [data, setData] = useState<
     CocktailAnalytics[]
@@ -30,25 +73,11 @@ export default function CocktailAnalytics() {
     useState(true);
 
   useEffect(() => {
-    loadAnalytics();
-  }, []);
-
-  async function loadAnalytics() {
-    try {
-      const response =
-        await axios.get(
-          "http://localhost:3000/cocktail/analytics"
-        );
-
-      setData(
-        response.data.cocktails
-      );
-    } catch (error) {
-      console.error(error);
-    } finally {
+    setTimeout(() => {
+      setData(mockAnalytics);
       setLoading(false);
-    }
-  }
+    }, 800);
+  }, []);
 
   const totalRecommended =
     data.reduce(
@@ -91,8 +120,6 @@ export default function CocktailAnalytics() {
       ) : (
         <div className="max-w-6xl mx-auto">
 
-          {/* HEADER */}
-
           <div
             className="
               bg-[#181C22]
@@ -123,8 +150,6 @@ export default function CocktailAnalytics() {
               para Policastro.
             </p>
           </div>
-
-          {/* KPIs */}
 
           <div
             className="
@@ -242,8 +267,6 @@ export default function CocktailAnalytics() {
 
           </div>
 
-          {/* TOP COCKTAILS */}
-
           <div
             className="
               mb-6
@@ -322,14 +345,12 @@ export default function CocktailAnalytics() {
                       "
                     >
                       <div>
-                        🍸 Recomendado:
-                        {" "}
+                        🍸 Recomendado:{" "}
                         {cocktail.recommended}
                       </div>
 
                       <div>
-                        🎯 Seleccionado:
-                        {" "}
+                        🎯 Seleccionado:{" "}
                         {cocktail.selected}
                       </div>
 
@@ -339,8 +360,7 @@ export default function CocktailAnalytics() {
                           font-semibold
                         "
                       >
-                        📈 Conversión:
-                        {" "}
+                        📈 Conversión:{" "}
                         {cocktail.conversion}%
                       </div>
                     </div>
